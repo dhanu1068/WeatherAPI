@@ -15,7 +15,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/v1/weather")
 @CrossOrigin(origins = "*")
-public class GITWeatherController {
+public class WeatherController {
     
     @Autowired
     private WeatherService weatherService;
