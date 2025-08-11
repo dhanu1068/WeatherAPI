@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather API - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-cloud-sun"></i> Weather API Dashboard</h1>
+                <p>Real-time weather information for cities around the world</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-card">
+                    <h2><i class="fas fa-search"></i> Search Weather</h2>
+                    <form id="weatherForm" class="weather-form">
+                        <div class="form-group">
+                            <label for="city">City Name</label>
+                            <input type="text" id="city" name="city" placeholder="Enter city name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country Code</label>
+                            <input type="text" id="country" name="country" placeholder="e.g., US, UK, IN" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Get Weather
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Weather Display Section -->
+            <section class="weather-section" id="weatherSection" style="display: none;">
+                <div class="weather-card">
+                    <div class="weather-header">
+                        <h2 id="weatherCity">City Name</h2>
+                        <div class="weather-icon" id="weatherIcon">🌤️</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="temperature">
+                            <span id="temperature">~-°C</span>
+                        </div>
+                        <div class="description" id="description">Weather Description</div>
+                        <div class="feels-like">
+                            Feels like: <span id="feelsLike">--°C</span>
+                        </div>
+                    </div>
+                    <div class="weather-stats">
+                        <div class="stat">
+                            <i class="fas fa-tint"></i>
+                            <span>Humidity</span>
+                            <strong id="humidity">--%</strong>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-compress-alt"></i>
+                            <span>Pressure</span>
+                            <strong id="pressure">-- hPa</strong>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-wind"></i>
+                            <span>Wind Speed</span>
+                            <strong id="windSpeed">-- m/s</strong>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-compass"></i>
+                            <span>Wind Direction</span>
+                            <strong id="windDirection">--</strong>
+                        </div>
+                    </div>
+                    <div class="weather-actions">
+                        <button class="btn btn-secondary" onclick="updateWeather()">
+                            <i class="fas fa-sync-alt"></i> Update
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteWeather()">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Weather Data Section -->
+            <section class="all-weather-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> All Weather Data</h2>
+                    <button class="btn btn-primary" onclick="loadAllWeather()">
+                        <i class="fas fa-refresh"></i> Refresh
+                    </button>
+                </div>
+                <div class="weather-grid" id="weatherGrid">
+                    <!-- Weather cards will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Search Filters Section -->
+            <section class="filters-section">
+                <div class="filters-card">
+                    <h3><i class="fas fa-filter"></i> Search Filters</h3>
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label for="searchCity">Search by City</label>
+                            <input type="text" id="searchCity" placeholder="Enter city name">
+                            <button class="btn btn-secondary" onclick="searchByCity()">Search</button>
+                        </div>
+                        <div class="filter-group">
+                            <label for="searchCountry">Search by Country</label>
+                            <input type="text" id="searchCountry" placeholder="Enter country code">
+                            <button class="btn btn-secondary" onclick="searchByCountry()">Search</button>
+                        </div>
+                        <div class="filter-group">
+                            <label>Temperature Range</label>
+                            <div class="range-inputs">
+                                <input type="number" id="minTemp" placeholder="Min temp" min="-50" max="50">
+                                <span>to</span>
+                                <input type="number" id="maxTemp" placeholder="Max temp" min="-50" max="50">
+                                <button class="btn btn-secondary" onclick="searchByTemperature()">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="errorModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/weather.js"></script>
+</body>
+</html> 

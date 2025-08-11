@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: weather-api
+  datasource:
+    url: jdbc:h2:mem:weatherdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  cache:
+    type: simple
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# OpenWeatherMap API Configuration
+openweathermap:
+  api:
+    key: 40bc873db561e3d74fd1d3ead6fcbf71
+
+logging:
+  level:
+    com.weatherapi: DEBUG
+    org.springframework.web: DEBUG 
